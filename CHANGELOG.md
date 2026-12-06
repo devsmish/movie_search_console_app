@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [4.4.1] - 2026-12-06
+
+### Changed
+- Updated the README overview and added a portfolio preview image for a
+  clearer project presentation.
+- Replaced the partial dependency-install instructions with installation
+  through `requirements.txt`.
+- Expanded setup documentation for the virtual environment and
+  `.env.example`, including required MySQL and MongoDB values.
+- Updated `.env.example` with ready-to-copy local configuration examples
+  for MySQL/Sakila and MongoDB.
+
 ## [4.4.0] - 2026-08-30
 
 ### Added
