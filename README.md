@@ -1,15 +1,16 @@
-# movie_search_console_app
-** educational project **
-
 [![Tests](https://github.com/devsmish/movie_search_console_app/actions/workflows/tests.yml/badge.svg)](https://github.com/devsmish/movie_search_console_app/actions/workflows/tests.yml)
 
 # 🎬 Movie Search Console App
 
-A console-based application for searching movies with support for flexible filtering, search history tracking,
-and analytical reports.
+A multilingual Python CLI for exploring the Sakila film database. Search films by
+title, genre, and release year using MySQL, and store search history and usage
+analytics in MongoDB.
 
-This project is built using a **functional programming approach** and demonstrates working with relational and 
-non-relational databases, modular architecture, and CLI interaction design.
+![Movie Search Console App preview](portfolio-preview.png)
+
+The project demonstrates layered application architecture, functional
+programming, SQL and MongoDB integration, localization, export workflows,
+operational logging, automated testing, and CI across supported Python versions.
 
 ---
 
@@ -188,66 +189,98 @@ The application follows a **layered structure**, where each module has a clear r
 
 ## ⚙️ Technologies Used
 
-* **Python 3.14**
-* **MySQL** (relational database)
-* **MongoDB** (NoSQL database)
+* **Python 3.10+**
+* **MySQL / Sakila** (film and category data)
+* **MongoDB** (search history and analytics)
 * **PyMySQL** (MySQL connector)
 * **pymongo** (MongoDB driver)
-* **pytest** (Unit-tests)
+* **python-dotenv** (environment configuration)
+* **pytest** and **pytest-cov** (tests and coverage)
+* **GitHub Actions** (CI)
 
 ---
 
 ## ▶️ Getting Started
 
-### 1. Clone the repository
+### 1. Prerequisites
+
+* Python 3.10 or newer
+* A running MySQL server with the Sakila sample database installed
+* A running MongoDB server
+
+### 2. Clone the repository
 
 ```bash
 git clone https://github.com/devsmish/movie_search_console_app.git
 cd movie_search_console_app
 ```
 
----
-
-### 2. Create and configure `.env` or `config.py`
-
-Example configuration:
-
-```python
-class Config:
-    MYSQL_HOST = "localhost"
-    MYSQL_USER = "your_user"
-    MYSQL_PASSWORD = "your_password"
-    MYSQL_DATABASE = "sakila"
-
-    MONGO_URI = "mongodb://localhost:27017/"
-    MONGO_DATABASE = "movie_search"
-    MONGO_COLLECTION = "logs"
-```
-
----
-
-### 3. Install dependencies
+### 3. Create a virtual environment and install dependencies
 
 ```bash
-pip install pymysql pymongo
+python -m venv .venv
 ```
 
----
+Windows:
 
-### 4. Run the application
+```bash
+.venv\Scripts\activate
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the complete dependency set:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure the environment
+
+Copy `.env.example` to `.env`, then fill in the local values:
+
+```bash
+cp .env.example .env
+```
+
+On Windows Command Prompt, use:
+
+```cmd
+copy .env.example .env
+```
+
+Required values:
+
+```dotenv
+MYSQL_HOST=localhost
+MYSQL_USER=your_mysql_user
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=sakila
+
+MONGO_URI=mongodb://localhost:27017/
+MONGO_DATABASE=movie_search
+MONGO_COLLECTION=logs
+```
+
+`MYSQL_PASSWORD` may be empty for a local MySQL setup that uses an empty
+password. The application validates the remaining settings at startup and
+reports missing variables before attempting a database connection.
+
+### 5. Run the application
 
 ```bash
 python app/main.py
 ```
-If a required variable is missing from `.env`, the app now stops with a
-clear message listing exactly which ones (instead of a low-level
-pymysql/pymongo connection error). If a search, display, or logging
-error occurs during a session, a full traceback is written to
-`logs/app.log` in addition to the console message.
 
----
+Operational errors are shown in the console and also written with tracebacks
+to `logs/app.log`.
 
-### 5. (Recommended) Apply performance indexes
+### 6. (Recommended) Apply performance indexes
 
 Search filters on `category.name`, `film.release_year`, and
 `LOWER(f.title)` benefit from indexes that aren't there by default in a
@@ -476,6 +509,13 @@ rotating file logging, and now test/CI hardening).
   actually shown to the user (the exception is always caught and
   replaced with a translated message by the caller)
 * No behavior change — console output is byte-identical to before
+
+### 📚 v4.4.1
+
+* Updated README presentation and added `portfolio-preview.png`
+* Added complete dependency installation instructions using
+  `requirements.txt`
+* Improved `.env.example` and documented the MySQL and MongoDB setup
 
 ### 🔐 v5.0.0
 
